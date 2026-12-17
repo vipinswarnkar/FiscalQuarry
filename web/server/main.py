@@ -299,18 +299,42 @@ async def upload_document(
     file_bytes = await file.read()
     content_hash = hashlib.sha256(file_bytes).hexdigest()
 
-    # Dedup check: has this exact user already uploaded this exact file?
     existing = db.query(models.Document).filter(
         models.Document.user_id == current_user.id,
         models.Document.content_hash == content_hash,
-        models.Document.status != "failed",
     ).first()
-    if existing:
-        return existing  # reuse — no re-parsing, no new row
 
+    # Handle previously uploaded documents
+    if existing:
+        if existing.status == "failed":
+            document_id = existing.id
+            pdf_path = os.path.join(
+                UPLOAD_ROOT, f"{document_id}.pdf"
+            )
+
+            os.makedirs(UPLOAD_ROOT, exist_ok=True)
+
+            with open(pdf_path, "wb") as f:
+                f.write(file_bytes)
+
+            existing.status = "parsing"
+            db.commit()
+            db.refresh(existing)
+
+            background_tasks.add_task(
+                _run_ingestion, str(document_id), pdf_path
+            )
+
+            print(f"Retrying failed document: {document_id}")
+
+        return existing
+
+    # Handle new documents
     document_id = uuid4()
     pdf_path = os.path.join(UPLOAD_ROOT, f"{document_id}.pdf")
+
     os.makedirs(UPLOAD_ROOT, exist_ok=True)
+
     with open(pdf_path, "wb") as f:
         f.write(file_bytes)
 
@@ -321,15 +345,16 @@ async def upload_document(
         content_hash=content_hash,
         status="parsing",
     )
+
     db.add(new_doc)
     db.commit()
     db.refresh(new_doc)
 
-    background_tasks.add_task(_run_ingestion, str(document_id), pdf_path)
+    background_tasks.add_task(
+        _run_ingestion, str(document_id), pdf_path
+    )
 
     return new_doc
-
-
 @app.post("/conversations/{conversation_id}/documents", response_model=schemas.ConversationResponse)
 def attach_document(
     conversation_id: UUID,

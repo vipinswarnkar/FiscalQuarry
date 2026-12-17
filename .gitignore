@@ -242,3 +242,26 @@ logs/
 
 # Node dependencies
 node_modules/
+
+
+# Additional environment protection
+.env.*
+!.env.example
+
+# Local data and vector database
+data/uploads/
+data/cache/
+storage/
+qdrant_storage/
+
+# Frontend dependencies and build
+node_modules/
+dist/
+.vite/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Windows files
+Thumbs.db
