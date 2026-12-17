@@ -1,0 +1,100 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap");
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./animations.css";
+
+@layer base {
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  color-scheme: dark;
+}
+html, body, #root {
+  height: 100%;
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: rgba(212, 180, 119, 0.28); color: var(--color-fg); }
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* Thin, quiet scrollbars */
+* { scrollbar-width: thin; scrollbar-color: #2b313b transparent; }
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: #2b313b; border-radius: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
+
+}
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+.fq-glass {
+  background: var(--fq-glass);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--color-line);
+}
+.fq-grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.fq-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+/* ---- AI answer typography ---- */
+.fq-prose { color: var(--color-fg); font-size: 0.9375rem; line-height: 1.7; overflow-wrap: anywhere; }
+.fq-prose > :first-child { margin-top: 0; }
+.fq-prose p { margin: 0 0 0.75rem; }
+.fq-prose h1, .fq-prose h2, .fq-prose h3, .fq-prose h4 {
+  font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em;
+  margin: 1.25rem 0 0.5rem; line-height: 1.3;
+}
+.fq-prose h1 { font-size: 1.25rem; } .fq-prose h2 { font-size: 1.125rem; } .fq-prose h3, .fq-prose h4 { font-size: 1rem; }
+.fq-prose strong { font-weight: 600; color: #fff; }
+.fq-prose ul, .fq-prose ol { margin: 0 0 0.75rem 1.25rem; }
+.fq-prose ul { list-style: disc; } .fq-prose ol { list-style: decimal; }
+.fq-prose li { margin-bottom: 0.3rem; padding-left: 0.15rem; }
+.fq-prose li::marker { color: var(--color-gold-2); }
+.fq-prose a:not(.fq-cite) { color: var(--color-gold); text-decoration: underline; text-underline-offset: 3px; }
+.fq-prose code {
+  font-family: var(--font-mono); font-size: 0.82em; padding: 0.1em 0.35em;
+  background: var(--color-elevated); border: 1px solid var(--color-line); border-radius: 5px;
+}
+.fq-prose pre {
+  margin: 0 0 0.75rem; padding: 0.85rem 1rem; overflow-x: auto;
+  background: var(--color-bg-2); border: 1px solid var(--color-line); border-radius: 10px;
+}
+.fq-prose pre code { background: none; border: 0; padding: 0; font-size: 0.8rem; }
+.fq-prose blockquote { border-left: 2px solid var(--color-gold-2); padding-left: 0.85rem; color: var(--color-fg-2); margin: 0 0 0.75rem; }
+.fq-prose hr { border-color: var(--color-line); margin: 1rem 0; }
+.fq-table-wrap {
+  margin: 0 0 0.9rem; overflow-x: auto; border: 1px solid var(--color-line); border-radius: 10px;
+  background: var(--color-bg-2);
+}
+.fq-prose table { width: 100%; border-collapse: collapse; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+.fq-prose th {
+  text-align: left; font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--color-fg-2); background: var(--color-card);
+  padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--color-line); white-space: nowrap;
+}
+.fq-prose td { padding: 0.5rem 0.8rem; border-bottom: 1px solid rgba(37,42,51,0.6); vertical-align: top; }
+.fq-prose tr:last-child td { border-bottom: 0; }
+.fq-prose td.fq-num, .fq-prose th.fq-num { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+.fq-prose tbody tr:hover td { background: rgba(212,180,119,0.04); }
+.fq-metric { font-family: var(--font-mono); font-size: 0.92em; color: var(--color-champagne); white-space: nowrap; }
