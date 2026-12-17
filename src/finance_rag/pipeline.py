@@ -106,7 +106,7 @@ def answer_query(
         # NEW: Handle polite greetings and pleasantries cleanly
         if classification.get("is_greeting"):
             return {
-                "answer": "Hello! I am FinSage. Ask me any question about your uploaded financial filings, and I'll retrieve the answers with source citations.",
+                "answer": "Hello! I am FiscalQuarry. Ask me any question about your uploaded financial filings, and I'll retrieve the answers with source citations.",
                 "citations": [],
                 "from_cache": False,
             }

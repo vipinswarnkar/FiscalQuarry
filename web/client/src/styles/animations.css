@@ -1,0 +1,48 @@
+@keyframes fq-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fq-flow {
+  to { background-position: 24px 0; }
+}
+@keyframes fq-flow-y {
+  to { background-position: 0 24px; }
+}
+@keyframes fq-pulse-dot {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 1; }
+}
+@keyframes fq-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes fq-strata {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(-12px); }
+}
+
+.fq-fade-up { animation: fq-fade-up 420ms var(--fq-ease) both; }
+.fq-spin { animation: fq-spin 0.9s linear infinite; }
+.fq-pulse-dot { animation: fq-pulse-dot 1.4s ease-in-out infinite; }
+
+/* Dashed "data-flow" connector between pipeline nodes */
+.fq-flow-line {
+  background-image: linear-gradient(90deg, var(--fq-gold-line) 50%, transparent 50%);
+  background-size: 12px 1px;
+  background-repeat: repeat-x;
+  animation: fq-flow 1.6s linear infinite;
+}
+.fq-flow-line-y {
+  background-image: linear-gradient(180deg, var(--fq-gold-line) 50%, transparent 50%);
+  background-size: 1px 12px;
+  background-repeat: repeat-y;
+  animation: fq-flow-y 1.6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

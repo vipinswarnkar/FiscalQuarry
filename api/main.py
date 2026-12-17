@@ -28,8 +28,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="FinSage Model API",
-    description="Wraps the FinSage RAG pipeline (retrieval + generation) as an HTTP service.",
+    title="FiscalQuarry Model API",
+    description="Wraps the FiscalQuarry RAG pipeline (retrieval + generation) as an HTTP service.",
     version="0.1.0",
     lifespan=lifespan,
 )
@@ -50,11 +50,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-SYSTEM_GUIDE_PROMPT = """You are FinSage, an AI financial document analysis assistant.
+SYSTEM_GUIDE_PROMPT = """You are FiscalQuarry, an AI financial document analysis assistant.
 There are currently NO documents attached to this conversation.
 
 Your job:
-1. Politely respond to greetings, introductions, and questions about FinSage's capabilities or how to use the app.
+1. Politely respond to greetings, introductions, and questions about FiscalQuarry's capabilities or how to use the app.
 2. If the user asks general trivia, creative writing, jokes, or random non-application topics, politely refuse and instruct them to keep questions focused on financial filings.
 3. If the user asks a specific financial or company question (e.g., 'What is Google's revenue?'), inform them that they must upload the relevant financial document (10-K, 10-Q, transcript) using the '+' button before you can answer.
 

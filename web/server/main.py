@@ -24,12 +24,12 @@ from finance_rag.pipeline import build_index  # noqa: E402
 from database import SessionLocal  # noqa: E402
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-# FinSage/data/uploads
+# <repo root>/data/uploads
 UPLOAD_ROOT = os.getenv("UPLOAD_ROOT", os.path.abspath(os.path.join(BASE_DIR, "..", "..", "data", "uploads")))
 
 models.Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="FinSage API")
+app = FastAPI(title="FiscalQuarry API")
 
 app.add_middleware(
     CORSMiddleware,

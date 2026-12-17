@@ -1,0 +1,39 @@
+/* FiscalQuarry design tokens. Single source of truth for color, type and radius.
+   Tailwind v4 reads @theme to generate utilities such as bg-card, text-gold, border-line. */
+@theme {
+  --color-bg: #08090B;
+  --color-bg-2: #0D1014;
+  --color-card: #12161C;
+  --color-elevated: #191E26;
+  --color-gold: #D4B477;
+  --color-gold-2: #A88B55;
+  --color-champagne: #F0D9A7;
+  --color-fg: #F4F4F5;
+  --color-fg-2: #A1A1AA;
+  --color-muted: #71717A;
+  --color-line: #252A33;
+  --color-success: #34D399;
+  --color-error: #F87171;
+  --color-warning: #FBBF24;
+  --color-info: #60A5FA;
+
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+}
+
+:root {
+  --fq-glass: rgba(18, 22, 28, 0.72);
+  --fq-glass-strong: rgba(18, 22, 28, 0.9);
+  --fq-gold-soft: rgba(212, 180, 119, 0.12);
+  --fq-gold-line: rgba(212, 180, 119, 0.35);
+  --fq-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.8), 0 8px 18px -10px rgba(0, 0, 0, 0.55);
+  --fq-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fq-nav-h: 64px;
+}

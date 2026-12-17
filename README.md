@@ -1,30 +1,42 @@
-# FinSage
+<p align="center">
+  <img src="web/client/src/assets/branding/fiscalquarry-wordmark.svg" alt="FiscalQuarry" width="280" />
+</p>
 
-**A hybrid-retrieval RAG system for financial filings — hallucination-resistant Q&A over 10-Ks, 10-Qs, and earnings transcripts, with source citations on every claim.**
+# FiscalQuarry
 
-FinSage lets you upload SEC filings and ask questions in plain English — "What was Walmart's operating margin last quarter?", "Compare Google's and Meta's capex trends" — and get back an answer grounded strictly in the document, with inline citations pointing to the exact page and section it came from.
+**Unearth Financial Intelligence.**
+
+*FiscalQuarry — Advanced RAG-Powered Financial Intelligence Platform*
+
+FiscalQuarry is an AI-powered financial document intelligence platform. It turns annual reports, quarterly filings, earnings material and other financial documents into contextual, source-backed answers using Retrieval-Augmented Generation. Upload a PDF, attach it to an analysis, and ask questions in plain English, for example "What was operating margin last quarter?" or "What risks does the report mention?". Every answer is grounded in the uploaded documents, with inline citations that point to the file, page and section they came from.
+
+> FiscalQuarry is a rebrand and redesign of **[FinSage](https://github.com/adityavidiyala/FinSage)** by Aditya Vidiyala (MIT License). The retrieval pipeline and backend services come from that project; see [Attribution](#attribution).
 
 <p align="center">
-  <a href="https://github.com/user-attachments/assets/4a1bb373-0e71-49a4-a3ab-8565840488cc">▶️ Watch the demo</a>
+  <a href="https://github.com/user-attachments/assets/4a1bb373-0e71-49a4-a3ab-8565840488cc">Watch the demo (recorded under the original FinSage name)</a>
 </p>
 
 ---
 
-## Why FinSage
+## Problem statement
 
-Generic chatbots hallucinate numbers. Generic RAG pipelines retrieve the wrong table row, lose precision when summarizing financial tables, or silently answer questions the document doesn't actually cover. FinSage was built to fix those specific failure modes:
+Financial professionals, analysts, researchers and students spend significant time manually searching lengthy annual reports, earnings statements and complex filings. Traditional document search relies on keywords and struggles with context, financial tables and the relationships between pieces of information. Generic AI chatbots can produce financial answers with no reliable reference to a source document.
 
-- **Tables are retrieved at row-level precision.** A 10-Q's debt-maturity schedule or segment-revenue table is split into per-row "mini-table" chunks at ingestion time, so a query about one specific line item competes for retrieval on its own — not buried inside a 40-row table. The full table is hydrated back at generation time so the model still sees complete context.
-- **Retrieval is hybrid, not just vector search.** BM25 (keyword) and dense vector search run in parallel and are combined, then reranked with a cross-encoder — vector search alone misses exact-match queries (ticker symbols, specific dollar figures) that keyword search catches easily.
-- **Every claim is cited.** The model is instructed to cite `[n]` after every claim it makes, and those markers are resolved back to real chunk metadata (filename, page, section) — not hallucinated.
-- **It knows what it doesn't know.** A guardrail layer checks whether a question is actually answerable from the attached documents before generation even runs, and the model is explicitly instructed to say so rather than guess.
-- **Multi-document, multi-company aware.** Two filings from different companies on different fiscal calendars can be attached to the same conversation, and the pipeline decomposes, retrieves, and reasons about each independently rather than conflating them.
+## Proposed solution
+
+FiscalQuarry answers questions only from the documents you upload, and shows where each claim came from:
+
+- **Tables are retrieved at row-level precision.** A table such as a debt-maturity schedule or segment-revenue table is split into per-row chunks at ingestion, so a query about one line item competes for retrieval on its own. The full table is hydrated back at generation time so the model still sees complete context.
+- **Retrieval is hybrid, not just vector search.** BM25 (keyword) and dense vector search run together and are combined, then reranked with Cohere. Vector search alone misses exact-match queries (tickers, specific dollar figures) that keyword search catches.
+- **Every claim is cited.** The model is instructed to cite `[n]` after every claim, and those markers are resolved back to real chunk metadata (filename, page, section).
+- **It says when it does not know.** A guardrail layer screens questions before generation, and the model is instructed to say when the documents do not cover a question rather than guess.
+- **Multi-document aware.** Filings from different companies or fiscal calendars can be attached to the same analysis; compound questions are decomposed and retrieved separately.
 
 ---
 
 ## Architecture
 
-FinSage is two separate services plus a frontend — a deliberate split between *stateful* (auth, conversations, documents) and *stateless* (pure RAG) concerns:
+FiscalQuarry is two separate services plus a frontend — a deliberate split between *stateful* (auth, conversations, documents) and *stateless* (pure RAG) concerns:
 
 ```mermaid
 flowchart TD
@@ -38,7 +50,7 @@ flowchart TD
     B --> I[(PostgreSQL<br/>users · conversations ·<br/>messages · documents)]
 ```
 
-- **`web/client`** — React + Vite frontend. Handles auth, conversation history, document upload/attach with live parsing-status polling, and renders answers with their citations.
+- **`web/client`** — React + Vite frontend (FiscalQuarry design system, React Bits components). Landing page, sign-in/registration, and a research workspace: analyses (conversations) with search, pin, rename and delete; a document library with drag-and-drop upload, status filters and retry for failed documents; answers rendered with inline citation badges, financial tables and a sources panel.
 - **`web/server`** — Stateful FastAPI service. Owns users, conversations, messages, and document metadata in Postgres. Enforces per-user data isolation. Parses and indexes uploaded PDFs as a background task, then proxies chat messages to the model API.
 - **`api`** — Stateless FastAPI service that wraps the actual RAG pipeline. Takes a question + a list of `document_id`s + recent history, returns an answer + citations. Knows nothing about users or sessions — every request carries everything it needs.
 - **`src/finance_rag`** — The pipeline itself: ingestion, indexing, retrieval, generation, guardrails, and caching, as independent, composable modules.
@@ -89,7 +101,7 @@ A per-conversation semantic cache checks incoming questions against previously a
 
 ## Evaluation
 
-Retrieval and generation quality are measured with **[RAGAS](https://github.com/explodinggashboard/ragas)** against a hand-built evaluation set of financial questions (including intentionally unanswerable ones, scored separately, since a correct "I don't know" otherwise drags down relevancy metrics unfairly).
+Retrieval and generation quality were measured by the original FinSage project with **[RAGAS](https://github.com/explodinggashboard/ragas)** against a hand-built evaluation set of financial questions (including intentionally unanswerable ones, scored separately, since a correct "I don't know" otherwise drags down relevancy metrics unfairly).
 
 > **Note:** the numbers below are from the pre-refactor pipeline (local embeddings/reranker, whole-table chunks, no query decomposition). The eval harness is being re-run against the current architecture (Jina embeddings, Cohere rerank, row-level table chunking, query decomposition) — updated numbers coming soon.
 
@@ -111,7 +123,7 @@ Every pipeline stage (retrieval, rewrite, decomposition, generation, cache hits)
 ## Project structure
 
 ```
-FinSage/
+FiscalQuarry/
 ├── api/                      # Stateless RAG model service (FastAPI)
 │   ├── main.py
 │   └── schemas.py
@@ -136,31 +148,52 @@ FinSage/
 
 ## Getting started
 
-FinSage runs entirely locally — three processes plus two external services (Postgres, Qdrant).
+FiscalQuarry runs locally as three processes plus two external services (PostgreSQL and Qdrant).
+
+| Service | Folder | Default port |
+|---|---|---|
+| Frontend (React + Vite) | `web/client` | 3000 |
+| Web backend (FastAPI: auth, conversations, documents) | `web/server` | 8000 |
+| RAG model API (FastAPI) | `api` | 8001 |
+| Qdrant | external | 6333 |
 
 ### Prerequisites
 - Python 3.11+
 - Node.js 18+
-- PostgreSQL (local or hosted, e.g. Supabase)
-- A [Qdrant](https://qdrant.tech/) instance (local Docker or Qdrant Cloud free tier)
+- PostgreSQL (local, or hosted such as Supabase)
+- A [Qdrant](https://qdrant.tech/) instance: local Docker (`docker run -p 6333:6333 qdrant/qdrant`) or Qdrant Cloud
 - API keys: Google Gemini, Jina AI, Cohere
 
 ### 1. Clone and configure
 ```bash
-git clone https://github.com/adityavidiyala/FinSage.git
-cd FinSage
-cp .env.example .env   # fill in DATABASE_URL, QDRANT_URL, QDRANT_API_KEY,
-                        # GOOGLE_API_KEY, JINA_API_KEY, COHERE_API_KEY, JWT_SECRET
+git clone https://github.com/vipinswarnkar/FiscalQuarry.git
+cd FiscalQuarry
+cp .env.example .env   # then fill in real values; .env is git-ignored
 ```
 
-### 2. Backend — model API (`api/`)
+`.env.example` lists every variable the backend reads, with placeholders only:
+
+| Variable | Used by | Purpose |
+|---|---|---|
+| `DATABASE_URL` | web/server | PostgreSQL connection string |
+| `JWT_SECRET` | web/server | Secret for signing login tokens |
+| `QDRANT_URL`, `QDRANT_API_KEY` | RAG pipeline | Vector store (for local Docker, `http://localhost:6333` and an empty key) |
+| `GOOGLE_API_KEY` (`GOOGLE_API_KEY_FALLBACK` optional) | RAG pipeline, evals | Gemini generation |
+| `JINA_API_KEY` | RAG pipeline | Embeddings |
+| `COHERE_API_KEY` | RAG pipeline | Reranking |
+| `LANGCHAIN_TRACING_V2`, `LANGCHAIN_PROJECT`, `LANGCHAIN_API_KEY` | optional | LangSmith tracing |
+| `UPLOAD_ROOT`, `CACHE_ROOT` | optional | Override local storage folders |
+
+Secrets stay in the backend. The frontend reads only `VITE_API_BASE_URL` (optional, defaults to `http://127.0.0.1:8000`), which is not a secret.
+
+### 2. Backend: RAG model API (`api/`)
 ```bash
 cd api
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8001
 ```
 
-### 3. Backend — web server (`web/server/`)
+### 3. Backend: web server (`web/server/`)
 ```bash
 cd web/server
 pip install -r requirements.txt
@@ -171,18 +204,35 @@ uvicorn main:app --reload --port 8000
 ```bash
 cd web/client
 npm install
-npm run dev
+npm run dev      # http://localhost:3000
+npm run build    # production build into web/client/dist
 ```
 
-Then open the printed local URL, sign up, upload a filing, and start asking questions.
+Open http://localhost:3000, create an account, upload a filing, and start asking questions.
+
+---
+
+## Frontend
+
+The interface was redesigned for FiscalQuarry as a single dark theme:
+
+- **Design tokens** in `web/client/src/styles/tokens.css` (colors, type, radius) drive Tailwind utilities; brand values for scripts live in `web/client/src/config/brand.js`.
+- **Branding**: SVG logo mark (terraced quarry layers around a gold core), wordmark and favicon in `web/client/src/assets/branding/` and `web/client/public/favicon.svg`.
+- **React Bits components** in `web/client/src/components/reactbits/`: MetaBalls and Crosshair (landing hero), StarBorder (primary calls to action), PixelCard (hero information cards), SpotlightCard (capabilities and document cards), FlexCarousel (use-case showcase, with local SVG illustrations and a static fallback when WebGL is unavailable) and SignalOrb (assistant idle/thinking states, tied to real request state).
+- **Routes** (hash-based): `#/` landing, `#/signin`, `#/signup`, `#/app` workspace.
+- Effects respect `prefers-reduced-motion`, pause off-screen, and heavy WebGL effects are skipped on small screens. The landing carousel and the workspace are split into separate bundles.
 
 ---
 
 ## Known limitations
 
-- **Local-first**: designed and tested for localhost use; not currently deployed. Uploaded PDFs and cached parses are stored on local disk, so a cloud deployment would need object storage (S3/Supabase Storage) added before local disk paths would work reliably on ephemeral hosting.
-- No automated test suite yet — correctness has been validated through the RAGAS eval set and manual testing.
+- **Local-first**: designed and tested for localhost use; not currently deployed. Uploaded PDFs and cached parses are stored on local disk, so a cloud deployment would need object storage (S3/Supabase Storage) first.
+- No automated test suite yet. Correctness has been validated through the RAGAS eval set and manual testing.
 - Single-LLM generation path (Gemini) with no automatic failover if the provider is unavailable.
+- The API returns file, page, section and chunk type for each citation, but not the excerpt text or retrieval scores, so the interface does not show them.
+- Retrying a failed document means uploading the same PDF again (the backend matches it by content hash and re-runs ingestion).
+- If a question fails after the backend has saved it (for example, the model API is down), choosing "Try again" sends it again, so the saved history can contain the question twice.
+- The demo video linked above was recorded before the rebrand and still shows the FinSage name.
 
 ---
 
@@ -199,11 +249,11 @@ Right now the pipeline is a fixed sequence: decompose → retrieve → rerank �
 - **Chart/visualization generation** — given the extracted data, produce a trend chart or comparison table as part of the answer.
 - **A planning/routing layer** — decide per-question whether retrieval alone suffices, or whether a calculation, external lookup, or chart is actually needed, instead of always running the same fixed pipeline.
 
-This turns FinSage from "ask questions about a document" into "delegate an analysis task," which is closer to what a financial analyst actually needs.
+This turns FiscalQuarry from "ask questions about a document" into "delegate an analysis task," which is closer to what a financial analyst actually needs.
 
 ### 2. Deployment with CI/CD
 
-FinSage has been built and validated locally throughout. Making it deployable means:
+FiscalQuarry has been built and validated locally throughout. Making it deployable means:
 
 - **CI/CD pipeline** — on every push/PR, automatically lint and build both FastAPI services and the frontend, run the RAGAS eval set against a small fixed corpus as a regression check on retrieval/generation quality, and on merge to main, automatically deploy the model API, web server, and frontend as separate services (matching the current architecture split).
 - **Containerization** — Dockerize both FastAPI services and the frontend build for consistent environments between local dev and production.
@@ -213,13 +263,19 @@ FinSage has been built and validated locally throughout. Making it deployable me
 
 ## Tech stack
 
-**Retrieval/Generation:** LangChain · Qdrant · Jina Embeddings · Cohere Rerank · Google Gemini · docling
+**Frontend:** React · Vite · Tailwind CSS · React Bits · lucide-react · react-markdown (+ GFM tables) · ogl
 **Backend:** FastAPI · SQLAlchemy · PostgreSQL · PyJWT · bcrypt
-**Frontend:** React · Vite
+**Retrieval/Generation:** LangChain · Qdrant · Jina Embeddings · BM25 · Cohere Rerank · Google Gemini · docling
 **Evaluation/Observability:** RAGAS · LangSmith
 
 ---
 
+## Attribution
+
+FiscalQuarry is built on **[FinSage](https://github.com/adityavidiyala/FinSage)**, created by **Aditya Vidiyala** and released under the MIT License. The RAG pipeline (`src/finance_rag`), both FastAPI services, the evaluation harness and the evaluation results above come from that project. The FiscalQuarry rebrand and frontend redesign were added on top. The original copyright notice is kept in [LICENSE](./LICENSE).
+
+Some internal identifiers keep their original names on purpose so existing data and integrations keep working: the Python package `finance_rag`, the Qdrant collection name, the cache folder name, and the default LangSmith project name (`finsage-rag`, overridable with `LANGCHAIN_PROJECT`).
+
 ## License
 
-See [LICENSE](./LICENSE).
+MIT. See [LICENSE](./LICENSE).

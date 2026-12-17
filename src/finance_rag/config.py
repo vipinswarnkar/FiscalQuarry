@@ -11,7 +11,7 @@ load_dotenv()
 # lives somewhere else), NOT the process's working directory — so it's
 # consistent regardless of which folder api/ or web/server/ get launched from.
 
-# Updated: resolves to .../FinSage
+# Updated: resolves to the repository root
 _REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 CACHE_ROOT = os.getenv("CACHE_ROOT", os.path.join(_REPO_ROOT, "cache"))
@@ -96,6 +96,8 @@ COLLECTION_NAME = "finance_rag_exp_2"
 # Observability (LangSmith)
 # ---------------------------------------------------------------------------
 LANGCHAIN_TRACING_V2 = os.getenv("LANGCHAIN_TRACING_V2", "false")
+# Default project name kept from the original FinSage setup so existing LangSmith
+# traces stay in one project. Set LANGCHAIN_PROJECT in .env to change it.
 LANGCHAIN_PROJECT = os.getenv("LANGCHAIN_PROJECT", "finsage-rag")
 
 

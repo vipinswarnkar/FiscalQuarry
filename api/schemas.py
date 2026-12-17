@@ -1,4 +1,4 @@
-"""Pydantic request/response models for the FinSage model API.
+"""Pydantic request/response models for the FiscalQuarry model API.
 
 This API is intentionally stateless: it does not know about users, sessions,
 or Mongo. `web/server` owns conversation history and passes the last few
@@ -40,6 +40,9 @@ class QueryRequest(BaseModel):
 
 
 class Citation(BaseModel):
+    # The [n] marker in the answer text that this source resolves to. Already
+    # produced by generation/answer.py; declared here so it is no longer dropped.
+    marker: int | None = None
     chunk_id: str | int | None = None
     source_filename: str | None = None
     page_number: int | str | None = None
