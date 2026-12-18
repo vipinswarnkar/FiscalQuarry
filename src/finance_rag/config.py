@@ -96,9 +96,8 @@ COLLECTION_NAME = "finance_rag_exp_2"
 # Observability (LangSmith)
 # ---------------------------------------------------------------------------
 LANGCHAIN_TRACING_V2 = os.getenv("LANGCHAIN_TRACING_V2", "false")
-# Default project name kept from the original FinSage setup so existing LangSmith
-# traces stay in one project. Set LANGCHAIN_PROJECT in .env to change it.
-LANGCHAIN_PROJECT = os.getenv("LANGCHAIN_PROJECT", "finsage-rag")
+# LangSmith project that traces are grouped under. Override with LANGCHAIN_PROJECT.
+LANGCHAIN_PROJECT = os.getenv("LANGCHAIN_PROJECT", "fiscalquarry-rag")
 
 
 LOG_DIR = os.path.join(_REPO_ROOT, "logs")

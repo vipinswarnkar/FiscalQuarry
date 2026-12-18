@@ -190,13 +190,7 @@ export function Footer() {
           <p className="fq-eyebrow !text-fg-2">Project</p>
           <ul className="mt-4 space-y-2.5 text-[14px]">
             <li><a href={BRAND.repoUrl} target="_blank" rel="noreferrer" className="text-fg-2 hover:text-fg">GitHub repository</a></li>
-            <li className="text-muted leading-relaxed">
-              Based on{" "}
-              <a href={BRAND.upstreamUrl} target="_blank" rel="noreferrer" className="text-fg-2 hover:text-fg underline underline-offset-2">
-                {BRAND.upstreamName}
-              </a>{" "}
-              by {BRAND.upstreamAuthor}, MIT License.
-            </li>
+            <li><a href={BRAND.licenseUrl} target="_blank" rel="noreferrer" className="text-fg-2 hover:text-fg">MIT License</a></li>
           </ul>
         </div>
       </div>
