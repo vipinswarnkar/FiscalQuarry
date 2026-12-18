@@ -6,7 +6,7 @@ import { CapabilitiesSection, FinalCTA, Footer, HowItWorksSection, ProblemSectio
 // The WebGL carousel (and the ogl dependency) is split into its own chunk.
 const Showcase = lazy(() => import("../components/landing/Showcase"));
 
-export default function LandingPage({ onSignIn, onLaunch }) {
+export default function LandingPage({ onSignIn, onLaunch, onDemo }) {
   return (
     <div className="min-h-full bg-bg text-fg overflow-x-clip">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:rounded-md focus:bg-gold focus:px-3 focus:py-2 focus:text-bg">
@@ -14,7 +14,7 @@ export default function LandingPage({ onSignIn, onLaunch }) {
       </a>
       <Navbar onSignIn={onSignIn} onLaunch={onLaunch} />
       <main id="main">
-        <Hero onLaunch={onLaunch} />
+        <Hero onLaunch={onLaunch} onDemo={onDemo} />
         <ProblemSection />
         <CapabilitiesSection />
         <Suspense fallback={<div className="h-[640px] border-t border-line" aria-hidden />}>

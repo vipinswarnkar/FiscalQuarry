@@ -16,6 +16,14 @@ FiscalQuarry is an AI-powered financial document intelligence platform. It turns
   <a href="https://github.com/user-attachments/assets/4a1bb373-0e71-49a4-a3ab-8565840488cc">Watch the demo (recorded under the original FinSage name)</a>
 </p>
 
+### Try it
+
+- **Interactive demo:** _coming soon — public URL will be added here after the Vercel deployment_
+- **Video of the live pipeline:** [watch the demo](https://github.com/user-attachments/assets/4a1bb373-0e71-49a4-a3ab-8565840488cc)
+- **Repository:** https://github.com/vipinswarnkar/FiscalQuarry
+
+> **Why a demo instead of a hosted app?** The full app needs two Python services, a PostgreSQL database, a Qdrant vector store and paid model APIs (Gemini, Jina, Cohere). To keep running costs at zero, the backend isn't hosted publicly. The hosted version is a frontend-only **interactive demo** with prepared answers about one real financial document. **It does not perform live inference.** The video shows the real pipeline running end to end.
+
 ---
 
 ## Problem statement
@@ -204,7 +212,7 @@ uvicorn main:app --reload --port 8000
 ```bash
 cd web/client
 npm install
-npm run dev      # http://localhost:3000
+npm run dev      # Live Mode at http://localhost:3000 (needs both backends running)
 npm run build    # production build into web/client/dist
 ```
 
@@ -219,8 +227,58 @@ The interface was redesigned for FiscalQuarry as a single dark theme:
 - **Design tokens** in `web/client/src/styles/tokens.css` (colors, type, radius) drive Tailwind utilities; brand values for scripts live in `web/client/src/config/brand.js`.
 - **Branding**: SVG logo mark (terraced quarry layers around a gold core), wordmark and favicon in `web/client/src/assets/branding/` and `web/client/public/favicon.svg`.
 - **React Bits components** in `web/client/src/components/reactbits/`: MetaBalls and Crosshair (landing hero), StarBorder (primary calls to action), PixelCard (hero information cards), SpotlightCard (capabilities and document cards), FlexCarousel (use-case showcase, with local SVG illustrations and a static fallback when WebGL is unavailable) and SignalOrb (assistant idle/thinking states, tied to real request state).
-- **Routes** (hash-based): `#/` landing, `#/signin`, `#/signup`, `#/app` workspace.
+- **Routes** (hash-based): `#/` landing, `#/signin`, `#/signup`, `#/app` workspace, `#/demo` interactive demo.
 - Effects respect `prefers-reduced-motion`, pause off-screen, and heavy WebGL effects are skipped on small screens. The landing carousel and the workspace are split into separate bundles.
+
+---
+
+## Demo Mode vs Live Mode
+
+| | Demo Mode | Live Mode |
+|---|---|---|
+| Switch | `VITE_DEMO_MODE=true` | `VITE_DEMO_MODE` unset or `false` |
+| Backend, database, vector store | None | `web/server`, `api`, PostgreSQL, Qdrant |
+| Sign-in | Not needed | Email + password (JWT) |
+| Documents | One preloaded: TCS Q1 FY 2026–27 Fact Sheet (24 pages) | Any PDFs you upload |
+| Answers | Prepared samples for a curated question set, matched by keywords and follow-up context | Generated live by the RAG pipeline for any question |
+| Citations | Hand-checked page references that open the official PDF at that page | Resolved from retrieved chunks (file, page, section) |
+| History | Saved in your browser (`localStorage`), with reset | Saved in PostgreSQL per user |
+| Hosting | Free static hosting (Vercel) | Self-hosted |
+
+In Demo Mode the app never calls `localhost`, FastAPI, Supabase, Qdrant or any AI provider; auth checks and status polling never start. The "Explore Interactive Demo" button also opens the demo from a Live Mode build. Demo code lives in `web/client/src/demo/` (see its README for how to update the dataset or swap in recorded pipeline outputs).
+
+Every figure in the demo answers was checked against the official [TCS Q1 FY 2026-27 Fact Sheet](https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf). Answers are labelled as prepared samples until real recordings from the live pipeline replace them.
+
+### Run Demo Mode locally
+```bash
+cd web/client
+npm install
+VITE_DEMO_MODE=true npm run dev        # http://localhost:3000, no backend needed
+# or a production build:
+VITE_DEMO_MODE=true npm run build && npx vite preview
+```
+
+### Deploy the demo to Vercel
+1. Push the repository to GitHub, then in Vercel choose **Add New → Project** and import it.
+2. Set **Root Directory** to `web/client`.
+3. Framework preset **Vite**; build command `npm run build`; output directory `dist` (also set in `web/client/vercel.json`).
+4. Under **Environment Variables** add `VITE_DEMO_MODE` = `true`. Add nothing else: no API keys are needed or wanted.
+5. Deploy. `vercel.json` rewrites unknown paths to `index.html`, so refreshing any route works.
+6. Paste the deployment URL into the "Try it" section above.
+
+Frontend variables are documented in `web/client/.env.example`.
+
+---
+
+## Screenshots
+
+| Landing page | Demo answer with citations |
+|---|---|
+| ![Landing page](docs/screenshots/landing.png) | ![Demo answer with citations](docs/screenshots/demo-answer-citations.png) |
+| **Document preview** | **Pipeline explainer** |
+| ![Document preview](docs/screenshots/demo-document-preview.png) | ![Architecture](docs/screenshots/demo-architecture.png) |
+
+![Mobile](docs/screenshots/demo-mobile.png)
 
 ---
 
@@ -264,6 +322,7 @@ FiscalQuarry has been built and validated locally throughout. Making it deployab
 ## Tech stack
 
 **Frontend:** React · Vite · Tailwind CSS · React Bits · lucide-react · react-markdown (+ GFM tables) · ogl
+**Hosting (demo):** Vercel
 **Backend:** FastAPI · SQLAlchemy · PostgreSQL · PyJWT · bcrypt
 **Retrieval/Generation:** LangChain · Qdrant · Jina Embeddings · BM25 · Cohere Rerank · Google Gemini · docling
 **Evaluation/Observability:** RAGAS · LangSmith

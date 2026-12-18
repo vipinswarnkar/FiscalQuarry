@@ -4,22 +4,44 @@ import AuthPage from "./pages/AuthPage";
 import { useHashRoute } from "./hooks/useHashRoute";
 import { getToken } from "./services/api";
 import { LogoMark } from "./components/brand/Logo";
+import { DEMO_MODE } from "./config/mode";
 
-// The authenticated workspace is a separate chunk so the landing page stays light, and vice versa.
+// Live workspace and demo workspace are separate chunks so the landing page stays light.
 const WorkspacePage = lazy(() => import("./pages/WorkspacePage"));
+const DemoWorkspacePage = lazy(() => import("./demo/DemoWorkspacePage"));
+
+const LIVE_ONLY = ["/app", "/signin", "/signup"];
+
+function Loading() {
+  return (
+    <div className="h-full flex items-center justify-center bg-bg">
+      <LogoMark size={40} />
+    </div>
+  );
+}
 
 export default function App() {
   const [route, navigate] = useHashRoute();
-  const authed = !!getToken();
+  // In Demo Mode the token is never read, so no auth check or API call can start.
+  const authed = !DEMO_MODE && !!getToken();
 
-  // Guard the workspace route: without a stored token, go to sign-in.
   useEffect(() => {
-    if (route === "/app" && !authed) navigate("/signin");
+    if (DEMO_MODE && LIVE_ONLY.includes(route)) navigate("/demo");
+    else if (route === "/app" && !authed) navigate("/signin");
   }, [route, authed, navigate]);
 
-  const launch = () => navigate(getToken() ? "/app" : "/signin");
+  const launch = () => navigate(DEMO_MODE ? "/demo" : getToken() ? "/app" : "/signin");
+  const openDemo = () => navigate("/demo");
 
-  if (route === "/signin" || route === "/signup") {
+  if (route === "/demo") {
+    return (
+      <Suspense fallback={<Loading />}>
+        <DemoWorkspacePage onExit={() => navigate("/")} />
+      </Suspense>
+    );
+  }
+
+  if (!DEMO_MODE && (route === "/signin" || route === "/signup")) {
     return (
       <AuthPage
         mode={route === "/signup" ? "signup" : "signin"}
@@ -30,19 +52,13 @@ export default function App() {
     );
   }
 
-  if (route === "/app" && authed) {
+  if (!DEMO_MODE && route === "/app" && authed) {
     return (
-      <Suspense
-        fallback={
-          <div className="h-full flex items-center justify-center bg-bg">
-            <LogoMark size={40} />
-          </div>
-        }
-      >
+      <Suspense fallback={<Loading />}>
         <WorkspacePage onLogout={() => navigate("/")} />
       </Suspense>
     );
   }
 
-  return <LandingPage onSignIn={() => navigate("/signin")} onLaunch={launch} />;
+  return <LandingPage onSignIn={() => navigate(DEMO_MODE ? "/demo" : "/signin")} onLaunch={launch} onDemo={openDemo} />;
 }
