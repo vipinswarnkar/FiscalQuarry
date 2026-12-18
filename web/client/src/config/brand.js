@@ -9,7 +9,8 @@ export const BRAND = {
   description:
     "FiscalQuarry is an AI-powered financial document intelligence platform that turns annual reports, earnings statements and other financial filings into contextual, source-backed insights using Retrieval-Augmented Generation.",
   repoUrl: "https://github.com/vipinswarnkar/FiscalQuarry",
-  demoVideoUrl: "https://github.com/user-attachments/assets/4a1bb373-0e71-49a4-a3ab-8565840488cc",
+  // Set to a recorded walkthrough of the live app to show "watch the video" links.
+  demoVideoUrl: "",
   licenseUrl: "https://github.com/vipinswarnkar/FiscalQuarry/blob/main/LICENSE",
 };
 

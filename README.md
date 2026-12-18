@@ -8,7 +8,6 @@
 An advanced RAG platform for asking questions of financial documents and getting cited, source-backed answers.</p>
 
 <p align="center">
-  <a href="https://github.com/user-attachments/assets/4a1bb373-0e71-49a4-a3ab-8565840488cc">Video demo</a> ·
   <a href="#demo-mode-vs-live-mode">Interactive demo</a> ·
   <a href="https://github.com/vipinswarnkar/FiscalQuarry">GitHub repository</a>
 </p>
@@ -58,11 +57,10 @@ The system has three parts:
 
 | | |
 |---|---|
-| Video of the full pipeline | [Watch the video demo](https://github.com/user-attachments/assets/4a1bb373-0e71-49a4-a3ab-8565840488cc) |
 | Interactive demo | Frontend-only build (`VITE_DEMO_MODE=true`), ready for Vercel. The public URL will be added here once it is deployed. |
 | Source code | [github.com/vipinswarnkar/FiscalQuarry](https://github.com/vipinswarnkar/FiscalQuarry) |
 
-The full Live Mode needs two Python services, PostgreSQL, Qdrant and paid model APIs, so it is not hosted publicly to keep running costs at zero. The interactive demo uses prepared answers about one real document and **does not perform live inference**. The video shows the real pipeline running end to end.
+The full Live Mode needs two Python services, PostgreSQL, Qdrant and paid model APIs, so it is not hosted publicly to keep running costs at zero. The interactive demo uses prepared answers about one real document and **does not perform live inference**.
 
 ## Problem
 

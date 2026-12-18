@@ -178,9 +178,14 @@ export default function Hero({ onLaunch, onDemo }) {
             </a>
           </div>
           <p className="mt-4 max-w-lg text-[12.5px] leading-relaxed text-muted">
-            The interactive demo runs entirely in your browser with prepared answers. The Python backends and vector database aren't hosted publicly to keep running costs at zero, so{" "}
-            <a href={BRAND.demoVideoUrl} target="_blank" rel="noreferrer" className="text-fg-2 underline underline-offset-2 hover:text-fg">watch the video demo</a>{" "}
-            to see the live RAG pipeline.
+            The interactive demo runs entirely in your browser with prepared answers. The Python backends and vector database aren't hosted publicly to keep running costs at zero.
+            {BRAND.demoVideoUrl && (
+              <>
+                {" "}
+                <a href={BRAND.demoVideoUrl} target="_blank" rel="noreferrer" className="text-fg-2 underline underline-offset-2 hover:text-fg">Watch the video demo</a>{" "}
+                to see the live RAG pipeline.
+              </>
+            )}
           </p>
           <dl className="mt-10 grid grid-cols-3 max-w-md border-t border-line pt-5 text-[12px] font-mono uppercase tracking-wider">
             {[["Retrieval", "BM25 + Vector"], ["Rerank", "Cohere"], ["Answers", "Cited"]].map(([k, v]) => (
