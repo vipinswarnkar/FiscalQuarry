@@ -1,10 +1,11 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, FolderGit2, PlayCircle } from "lucide-react";
 import MetaBalls from "../reactbits/MetaBalls/MetaBalls";
 import Crosshair from "../reactbits/Crosshair/Crosshair";
 import PixelCard from "../reactbits/PixelCard/PixelCard";
 import { Button, StarButton, cx } from "../ui";
-import { COLORS } from "../../config/brand";
+import { BRAND, COLORS } from "../../config/brand";
+import { DEMO_MODE } from "../../config/mode";
 import { useFinePointer, useMediaQuery, useReducedMotion } from "../../hooks/useMediaQuery";
 import { useWebGL } from "../../hooks/useWebGL";
 import { HERO_CARDS } from "./content";
@@ -80,7 +81,7 @@ function InfoCard({ card, index, open, onOpen, onClose, desktop }) {
   );
 }
 
-export default function Hero({ onLaunch }) {
+export default function Hero({ onLaunch, onDemo }) {
   const heroRef = useRef(null);
   const finePointer = useFinePointer();
   const desktop = useMediaQuery("(min-width: 1024px)") && finePointer;
@@ -153,13 +154,34 @@ export default function Hero({ onLaunch }) {
             Transform complex financial documents into clear, contextual and source-backed intelligence using advanced Retrieval-Augmented Generation.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            <StarButton size="lg" onClick={onLaunch}>
-              Launch Workspace <ArrowRight size={17} aria-hidden />
-            </StarButton>
-            <Button variant="outline" size="lg" onClick={() => scrollToSection("capabilities")}>
-              Explore Capabilities
-            </Button>
+            {DEMO_MODE ? (
+              <StarButton size="lg" onClick={onDemo}>
+                Explore Interactive Demo <ArrowRight size={17} aria-hidden />
+              </StarButton>
+            ) : (
+              <>
+                <StarButton size="lg" onClick={onLaunch}>
+                  Launch Workspace <ArrowRight size={17} aria-hidden />
+                </StarButton>
+                <Button variant="outline" size="lg" onClick={onDemo}>
+                  <PlayCircle size={17} aria-hidden /> Explore Interactive Demo
+                </Button>
+              </>
+            )}
+            <a
+              href={BRAND.repoUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-lg border border-line text-fg text-[15px] hover:border-gold/50 hover:text-champagne transition-colors"
+            >
+              <FolderGit2 size={17} aria-hidden /> View GitHub Repository
+            </a>
           </div>
+          <p className="mt-4 max-w-lg text-[12.5px] leading-relaxed text-muted">
+            The interactive demo runs entirely in your browser with prepared answers. The Python backends and vector database aren't hosted publicly to keep running costs at zero, so{" "}
+            <a href={BRAND.demoVideoUrl} target="_blank" rel="noreferrer" className="text-fg-2 underline underline-offset-2 hover:text-fg">watch the video demo</a>{" "}
+            to see the live RAG pipeline.
+          </p>
           <dl className="mt-10 grid grid-cols-3 max-w-md border-t border-line pt-5 text-[12px] font-mono uppercase tracking-wider">
             {[["Retrieval", "BM25 + Vector"], ["Rerank", "Cohere"], ["Answers", "Cited"]].map(([k, v]) => (
               <div key={k}>

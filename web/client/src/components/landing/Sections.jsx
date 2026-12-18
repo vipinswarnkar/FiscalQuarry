@@ -4,6 +4,7 @@ import { StarButton } from "../ui";
 import { spotlightProps } from "../reactbits/presets";
 import { Wordmark } from "../brand/Logo";
 import { BRAND } from "../../config/brand";
+import { DEMO_MODE } from "../../config/mode";
 import { CAPABILITIES, NAV_LINKS, PIPELINE, TECH } from "./content";
 import { scrollToSection } from "./Navbar";
 
@@ -157,7 +158,7 @@ export function FinalCTA({ onLaunch }) {
         </p>
         <div className="mt-9 flex justify-center">
           <StarButton size="lg" onClick={onLaunch}>
-            Launch FiscalQuarry <ArrowRight size={17} aria-hidden />
+            {DEMO_MODE ? "Explore Interactive Demo" : "Launch FiscalQuarry"} <ArrowRight size={17} aria-hidden />
           </StarButton>
         </div>
       </div>

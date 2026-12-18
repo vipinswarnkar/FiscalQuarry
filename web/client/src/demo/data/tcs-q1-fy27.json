@@ -1,0 +1,572 @@
+{
+  "version": 1,
+  "status": "prepared",
+  "notes": "Answers are PREPARED SAMPLES, hand-written and checked figure by figure against the official TCS Q1 FY 2026-27 Fact Sheet (24 pages) on 2026-12-18. They are NOT recorded outputs of the live RAG pipeline. To swap in a real recording, replace an entry's answer and citations with the pipeline's response and set its provenance to \"recorded\". Each citation's 'excerpt' is a short summary of the figure as printed on that page, not a verbatim quote.",
+  "document": {
+    "id": "tcs-q1-fy27-fact-sheet",
+    "filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+    "company": "Tata Consultancy Services",
+    "period": "Q1 FY 2026–27",
+    "docType": "Quarterly Financial Fact Sheet",
+    "pages": 24,
+    "status": "Indexed and Ready",
+    "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf"
+  },
+  "unsupportedMessage": "This interactive demo supports a curated set of financial questions. The full FiscalQuarry application supports dynamic document-grounded queries using its advanced RAG pipeline.",
+  "entries": [
+    {
+      "id": "revenue",
+      "question": "What was the total revenue and year-on-year growth?",
+      "suggested": true,
+      "keywords": [
+        "revenue",
+        "total revenue",
+        "topline",
+        "top line",
+        "sales",
+        "yoy",
+        "year on year",
+        "growth"
+      ],
+      "answer": "TCS reported **total revenue of ₹722,750 million** for Q1 FY 2026–27 [1].\n\n| Metric | Value |\n|---|---|\n| Revenue | ₹722,750 million |\n| Year-on-year growth | 13.9% |\n| Quarter-on-quarter growth | 2.2% |\n\nRevenue grew **13.9% year on year** and **2.2% quarter on quarter** [1].",
+      "citations": [
+        {
+          "marker": 1,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 4,
+          "section": "Q1 FY27 Performance Highlights",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "text",
+          "excerpt": "INR Revenue of ₹ 722,750 Mn, up 2.2% QoQ | up 13.9% YoY",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=4"
+        }
+      ],
+      "followUps": [
+        "revenue_qoq",
+        "revenue_crore",
+        "compare"
+      ],
+      "provenance": "prepared"
+    },
+    {
+      "id": "revenue_qoq",
+      "question": "How did revenue change quarter-on-quarter?",
+      "suggested": false,
+      "keywords": [
+        "qoq",
+        "quarter on quarter",
+        "sequential",
+        "sequentially",
+        "previous quarter",
+        "last quarter"
+      ],
+      "contextOf": [
+        "revenue",
+        "revenue_crore"
+      ],
+      "answer": "Revenue grew **2.2% quarter on quarter** in Q1 FY 2026–27, alongside **13.9% year-on-year** growth [1].",
+      "citations": [
+        {
+          "marker": 1,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 4,
+          "section": "Q1 FY27 Performance Highlights",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "text",
+          "excerpt": "INR Revenue of ₹ 722,750 Mn, up 2.2% QoQ | up 13.9% YoY",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=4"
+        }
+      ],
+      "followUps": [
+        "revenue_crore",
+        "margins"
+      ],
+      "provenance": "prepared"
+    },
+    {
+      "id": "margins",
+      "question": "What were the operating and net profit margins?",
+      "suggested": true,
+      "keywords": [
+        "margin",
+        "margins",
+        "operating margin",
+        "net margin",
+        "profit margin",
+        "ebit",
+        "profitability"
+      ],
+      "answer": "For Q1 FY 2026–27 [1]:\n\n| Margin | Value |\n|---|---|\n| Operating margin | 24.0% |\n| Net margin | 19.2% |",
+      "citations": [
+        {
+          "marker": 1,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 4,
+          "section": "Q1 FY27 Performance Highlights",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "text",
+          "excerpt": "Operating Margin at 24.0%; Net Margin at 19.2%",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=4"
+        }
+      ],
+      "followUps": [
+        "net_profit",
+        "compare"
+      ],
+      "provenance": "prepared"
+    },
+    {
+      "id": "employees",
+      "question": "What was the total employee count?",
+      "suggested": true,
+      "keywords": [
+        "employee",
+        "employees",
+        "headcount",
+        "head count",
+        "workforce",
+        "staff",
+        "people"
+      ],
+      "answer": "TCS had a **total employee count of 593,798** at the end of Q1 FY 2026–27 [1].",
+      "citations": [
+        {
+          "marker": 1,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 4,
+          "section": "Q1 FY27 Performance Highlights",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "text",
+          "excerpt": "Closing headcount: 593,798",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=4"
+        }
+      ],
+      "followUps": [
+        "highlights"
+      ],
+      "provenance": "prepared"
+    },
+    {
+      "id": "fcf",
+      "question": "What was the free cash flow?",
+      "suggested": true,
+      "keywords": [
+        "free cash flow",
+        "fcf",
+        "cash flow",
+        "cash generation"
+      ],
+      "answer": "Free cash flow for Q1 FY 2026–27 was **₹116,620 million** [1].",
+      "citations": [
+        {
+          "marker": 1,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 16,
+          "section": "Cash Flow Summary",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "table",
+          "excerpt": "Free Cash Flow (IFRS, ₹ Mn), Q1 FY27: 116,620",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=16"
+        }
+      ],
+      "followUps": [
+        "fcf_crore",
+        "net_profit"
+      ],
+      "provenance": "prepared"
+    },
+    {
+      "id": "fcf_crore",
+      "question": "Convert the free cash flow into Indian crores.",
+      "suggested": false,
+      "keywords": [
+        "crore",
+        "crores",
+        "convert"
+      ],
+      "requires": [
+        "cash"
+      ],
+      "contextOf": [
+        "fcf"
+      ],
+      "answer": "The fact sheet reports free cash flow as **₹116,620 million** [1].\n\nConverted (1 crore = 10 million): 116,620 ÷ 10 = **₹11,662 crore**.\n\n_The conversion is arithmetic on the reported figure, not a value printed in the document._",
+      "citations": [
+        {
+          "marker": 1,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 16,
+          "section": "Cash Flow Summary",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "table",
+          "excerpt": "Free Cash Flow (IFRS, ₹ Mn), Q1 FY27: 116,620",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=16"
+        }
+      ],
+      "followUps": [
+        "net_profit"
+      ],
+      "provenance": "prepared"
+    },
+    {
+      "id": "net_profit",
+      "question": "What was the net profit excluding exceptional items?",
+      "suggested": true,
+      "keywords": [
+        "net profit",
+        "net income",
+        "profit after tax",
+        "pat",
+        "exceptional",
+        "excluding exceptional",
+        "earnings"
+      ],
+      "answer": "Net profit **excluding exceptional items** was **₹13,849 crore** for Q1 FY 2026–27 [1], a net margin of 19.2% of revenue.",
+      "citations": [
+        {
+          "marker": 1,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 21,
+          "section": "Ind AS Income Statement - Consolidated",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "table",
+          "excerpt": "Net Profit (₹ Crore), Q1 FY27: 13,849. Q1 FY27 excludes exceptional items",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=21"
+        }
+      ],
+      "followUps": [
+        "eps",
+        "margins"
+      ],
+      "provenance": "prepared"
+    },
+    {
+      "id": "eps",
+      "question": "What was the earnings per share?",
+      "suggested": true,
+      "keywords": [
+        "eps",
+        "earnings per share",
+        "per share"
+      ],
+      "answer": "Earnings per share for Q1 FY 2026–27 was **₹38.28** [1]. The fact sheet notes that Q1 FY27 figures exclude exceptional items.",
+      "citations": [
+        {
+          "marker": 1,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 14,
+          "section": "IFRS Income Statement",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "table",
+          "excerpt": "Earnings per share in ₹, Q1 FY27: 38.28. Q1 FY27 excludes exceptional items",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=14"
+        }
+      ],
+      "followUps": [
+        "net_profit",
+        "highlights"
+      ],
+      "provenance": "prepared"
+    },
+    {
+      "id": "revenue_crore",
+      "question": "Convert the quarterly revenue into Indian crores.",
+      "suggested": true,
+      "keywords": [
+        "crore",
+        "crores",
+        "convert",
+        "conversion",
+        "inr crore"
+      ],
+      "contextOf": [
+        "revenue",
+        "revenue_qoq"
+      ],
+      "answer": "Q1 FY 2026–27 revenue is **₹722,750 million** in the IFRS figures [1], which is **₹72,275 crore** (1 crore = 10 million).\n\n| Unit | Value |\n|---|---|\n| ₹ million (IFRS) | 722,750 |\n| ₹ crore (Ind AS statement) | 72,275 |\n\nThe fact sheet also reports the crore figure directly in its Ind AS income statement [2].",
+      "citations": [
+        {
+          "marker": 1,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 4,
+          "section": "Q1 FY27 Performance Highlights",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "text",
+          "excerpt": "INR Revenue of ₹ 722,750 Mn, up 2.2% QoQ | up 13.9% YoY",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=4"
+        },
+        {
+          "marker": 2,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 21,
+          "section": "Ind AS Income Statement - Consolidated",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "table",
+          "excerpt": "Revenue (₹ Crore), Q1 FY27: 72,275",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=21"
+        }
+      ],
+      "followUps": [
+        "revenue_qoq",
+        "compare"
+      ],
+      "provenance": "prepared"
+    },
+    {
+      "id": "summary",
+      "question": "Summarize the company's quarterly financial performance.",
+      "suggested": true,
+      "keywords": [
+        "summarize",
+        "summarise",
+        "summary",
+        "overview",
+        "performance",
+        "how did",
+        "overall"
+      ],
+      "answer": "**Q1 FY 2026–27 at a glance**\n\n- **Revenue:** ₹722,750 million, up 13.9% year on year and 2.2% quarter on quarter [1]\n- **Profitability:** operating margin of 24.0% and net margin of 19.2% [2]\n- **Net profit (excl. exceptional items):** ₹13,849 crore; EPS of ₹38.28 [3]\n- **Cash:** free cash flow of ₹116,620 million [4]\n- **Demand:** order book TCV of $9.5 billion [5]\n- **People:** 593,798 employees [6]",
+      "citations": [
+        {
+          "marker": 1,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 4,
+          "section": "Q1 FY27 Performance Highlights",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "text",
+          "excerpt": "INR Revenue of ₹ 722,750 Mn, up 2.2% QoQ | up 13.9% YoY",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=4"
+        },
+        {
+          "marker": 2,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 4,
+          "section": "Q1 FY27 Performance Highlights",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "text",
+          "excerpt": "Operating Margin at 24.0%; Net Margin at 19.2%",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=4"
+        },
+        {
+          "marker": 3,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 21,
+          "section": "Ind AS Income Statement - Consolidated",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "table",
+          "excerpt": "Net Profit ₹ 13,849 Crore; Earnings per share ₹ 38.28. Q1 FY27 excludes exceptional items",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=21"
+        },
+        {
+          "marker": 4,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 16,
+          "section": "Cash Flow Summary",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "table",
+          "excerpt": "Free Cash Flow (IFRS, ₹ Mn), Q1 FY27: 116,620",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=16"
+        },
+        {
+          "marker": 5,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 4,
+          "section": "Q1 FY27 Performance Highlights",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "text",
+          "excerpt": "Order book TCV at $9.5 Bn",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=4"
+        },
+        {
+          "marker": 6,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 4,
+          "section": "Q1 FY27 Performance Highlights",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "text",
+          "excerpt": "Closing headcount: 593,798",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=4"
+        }
+      ],
+      "followUps": [
+        "compare",
+        "tcv"
+      ],
+      "provenance": "prepared"
+    },
+    {
+      "id": "compare",
+      "question": "Compare revenue and profitability.",
+      "suggested": true,
+      "keywords": [
+        "compare",
+        "comparison",
+        "versus",
+        "vs",
+        "relative",
+        "revenue and profit",
+        "profitability"
+      ],
+      "requires": [
+        "compar",
+        "vs",
+        "versus",
+        "relative"
+      ],
+      "answer": "Revenue and profit across the three quarters in the IFRS income statement (₹ million) [1]:\n\n| ₹ Million | Q1 FY26 | Q4 FY26 | Q1 FY27 |\n|---|---|---|---|\n| Revenue | 634,370 | 706,980 | 722,750 |\n| Operating income | 155,140 | 178,700 | 173,170 |\n| Operating margin | 24.5% | 25.3% | 24.0% |\n| Net income | 127,600 | 137,180 | 138,490 |\n| Net margin | 20.1% | 19.4% | 19.2% |\n\nRevenue grew 13.9% year on year and 2.2% quarter on quarter [2], while operating margin eased to 24.0% from 25.3% in Q4 FY26 and net margin was 19.2% [1]. Q1 FY27 profit figures exclude exceptional items [1].",
+      "citations": [
+        {
+          "marker": 1,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 14,
+          "section": "IFRS Income Statement",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "table",
+          "excerpt": "Revenue, operating income and net income (₹ Million) for Q1 FY26, Q4 FY26 and Q1 FY27",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=14"
+        },
+        {
+          "marker": 2,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 4,
+          "section": "Q1 FY27 Performance Highlights",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "text",
+          "excerpt": "INR Revenue of ₹ 722,750 Mn, up 2.2% QoQ | up 13.9% YoY",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=4"
+        }
+      ],
+      "followUps": [
+        "summary",
+        "fcf"
+      ],
+      "provenance": "prepared"
+    },
+    {
+      "id": "future_revenue",
+      "question": "What was TCS's revenue in 2030?",
+      "suggested": true,
+      "keywords": [
+        "2030",
+        "2029",
+        "2028",
+        "forecast",
+        "projection",
+        "future",
+        "next year",
+        "guidance"
+      ],
+      "answer": "The attached document is the **Q1 FY 2026–27 fact sheet**. It reports results for that quarter only and contains **no revenue figure for 2030**, so this can't be answered from the document.\n\nFiscalQuarry answers only from the documents attached to an analysis and says so when they don't cover a question, rather than estimating.",
+      "citations": [],
+      "followUps": [
+        "revenue",
+        "highlights"
+      ],
+      "provenance": "prepared"
+    },
+    {
+      "id": "highlights",
+      "question": "What are the key financial highlights of this quarter?",
+      "suggested": true,
+      "keywords": [
+        "highlight",
+        "highlights",
+        "key",
+        "important",
+        "takeaways",
+        "key metrics",
+        "headline"
+      ],
+      "answer": "Key financial highlights for Q1 FY 2026–27:\n\n| Highlight | Value |\n|---|---|\n| Revenue | ₹722,750 million [1] |\n| Revenue growth | 13.9% YoY, 2.2% QoQ [1] |\n| Operating margin | 24.0% [2] |\n| Net margin | 19.2% [2] |\n| Net profit excl. exceptional items | ₹13,849 crore [3] |\n| EPS | ₹38.28 [3] |\n| Free cash flow | ₹116,620 million [4] |\n| Order book TCV | $9.5 billion [5] |",
+      "citations": [
+        {
+          "marker": 1,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 4,
+          "section": "Q1 FY27 Performance Highlights",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "text",
+          "excerpt": "INR Revenue of ₹ 722,750 Mn, up 2.2% QoQ | up 13.9% YoY",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=4"
+        },
+        {
+          "marker": 2,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 4,
+          "section": "Q1 FY27 Performance Highlights",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "text",
+          "excerpt": "Operating Margin at 24.0%; Net Margin at 19.2%",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=4"
+        },
+        {
+          "marker": 3,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 21,
+          "section": "Ind AS Income Statement - Consolidated",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "table",
+          "excerpt": "Net Profit ₹ 13,849 Crore; Earnings per share ₹ 38.28. Q1 FY27 excludes exceptional items",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=21"
+        },
+        {
+          "marker": 4,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 16,
+          "section": "Cash Flow Summary",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "table",
+          "excerpt": "Free Cash Flow (IFRS, ₹ Mn), Q1 FY27: 116,620",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=16"
+        },
+        {
+          "marker": 5,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 4,
+          "section": "Q1 FY27 Performance Highlights",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "text",
+          "excerpt": "Order book TCV at $9.5 Bn",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=4"
+        }
+      ],
+      "followUps": [
+        "summary",
+        "employees"
+      ],
+      "provenance": "prepared"
+    },
+    {
+      "id": "tcv",
+      "question": "What is the total contract value of the order book?",
+      "suggested": true,
+      "keywords": [
+        "tcv",
+        "total contract value",
+        "order book",
+        "deal wins",
+        "contract",
+        "bookings",
+        "orders"
+      ],
+      "answer": "The order book **total contract value (TCV) was $9.5 billion** for Q1 FY 2026–27 [1].",
+      "citations": [
+        {
+          "marker": 1,
+          "source_filename": "TCS Q1 FY 2026-27 Fact Sheet.pdf",
+          "page_number": 4,
+          "section": "Q1 FY27 Performance Highlights",
+          "doc_type": "Fact Sheet",
+          "chunk_kind": "text",
+          "excerpt": "Order book TCV at $9.5 Bn",
+          "url": "https://www.tcs.com/content/dam/tcs/investor-relations/financial-statements/2026-27/q1/Presentations/Q1%202026-27%20Fact%20Sheet.pdf#page=4"
+        }
+      ],
+      "followUps": [
+        "highlights",
+        "revenue"
+      ],
+      "provenance": "prepared"
+    }
+  ]
+}

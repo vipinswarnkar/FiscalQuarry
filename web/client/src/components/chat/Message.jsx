@@ -1,5 +1,5 @@
 import { memo, useMemo, useState } from "react";
-import { Check, Copy, FileText } from "lucide-react";
+import { Check, Copy, ExternalLink, FileText, RotateCcw } from "lucide-react";
 import { LogoMark } from "../brand/Logo";
 import { cx } from "../ui";
 import Markdown from "./Markdown";
@@ -21,11 +21,30 @@ function SourceDetail({ c }) {
           <dd className="text-fg break-words">{String(v)}</dd>
         </div>
       ))}
+      {c.excerpt && (
+        <div className="contents">
+          <dt className="font-mono text-[10.5px] uppercase tracking-wider text-muted pt-0.5">On page</dt>
+          <dd className="text-fg-2 break-words">{c.excerpt}</dd>
+        </div>
+      )}
+      {c.url && (
+        <div className="col-span-2 pt-1.5">
+          <a href={c.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[12.5px] text-gold hover:text-champagne underline-offset-4 hover:underline">
+            <ExternalLink size={13} aria-hidden /> Open the original PDF{c.page_number != null ? ` at page ${c.page_number}` : ""}
+          </a>
+        </div>
+      )}
     </dl>
   );
 }
 
-function AssistantMessage({ msg, focusedMarker, onCite }) {
+const PROVENANCE = {
+  prepared: "Prepared sample answer, checked against the fact sheet. Not a recorded pipeline output.",
+  recorded: "Recorded output from the live FiscalQuarry RAG pipeline.",
+  fallback: "Outside the curated demo question set.",
+};
+
+function AssistantMessage({ msg, focusedMarker, onCite, onRegenerate }) {
   const [copied, setCopied] = useState(false);
   const { byMarker, entries } = useMemo(() => mapCitations(msg.content, msg.citations), [msg.content, msg.citations]);
   const activeMarker = focusedMarker ?? null;
@@ -50,7 +69,7 @@ function AssistantMessage({ msg, focusedMarker, onCite }) {
     <article className="flex gap-3 sm:gap-4 group" aria-label="FiscalQuarry answer">
       <div className="shrink-0 pt-0.5"><LogoMark size={28} /></div>
       <div className="flex-1 min-w-0">
-        <Markdown text={msg.content} byMarker={byMarker} activeMarker={activeMarker} onCite={cite} />
+        <Markdown text={msg.content + (msg.streaming ? " ▍" : "")} byMarker={byMarker} activeMarker={activeMarker} onCite={cite} />
 
         {entries.length > 0 && (
           <div className="mt-3">
@@ -85,7 +104,11 @@ function AssistantMessage({ msg, focusedMarker, onCite }) {
           </div>
         )}
 
-        <div className="mt-2 flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100 transition-opacity">
+        {msg.demo?.provenance && !msg.streaming && (
+          <p className="mt-3 font-mono text-[10.5px] uppercase tracking-[0.12em] text-muted">{PROVENANCE[msg.demo.provenance]}</p>
+        )}
+
+        {!msg.streaming && <div className="mt-2 flex items-center gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100 transition-opacity">
           <button
             type="button"
             onClick={copy}
@@ -94,13 +117,23 @@ function AssistantMessage({ msg, focusedMarker, onCite }) {
             {copied ? <Check size={13} className="text-success" aria-hidden /> : <Copy size={13} aria-hidden />}
             {copied ? "Copied" : "Copy"}
           </button>
-        </div>
+          {onRegenerate && msg.demo?.entryId && (
+            <button
+              type="button"
+              onClick={() => onRegenerate(msg.id)}
+              title="Replays the same prepared answer"
+              className="inline-flex items-center gap-1.5 h-7 px-2 rounded-md text-[12px] text-muted hover:text-fg hover:bg-elevated cursor-pointer"
+            >
+              <RotateCcw size={13} aria-hidden /> Regenerate
+            </button>
+          )}
+        </div>}
       </div>
     </article>
   );
 }
 
-function Message({ msg, focusedMarker, onCite }) {
+function Message({ msg, focusedMarker, onCite, onRegenerate }) {
   if (msg.role === "user") {
     return (
       <div className="flex justify-end">
@@ -110,7 +143,7 @@ function Message({ msg, focusedMarker, onCite }) {
       </div>
     );
   }
-  return <AssistantMessage msg={msg} focusedMarker={focusedMarker} onCite={onCite} />;
+  return <AssistantMessage msg={msg} focusedMarker={focusedMarker} onCite={onCite} onRegenerate={onRegenerate} />;
 }
 
 export default memo(Message);

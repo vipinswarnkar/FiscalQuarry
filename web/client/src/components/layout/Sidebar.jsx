@@ -101,7 +101,7 @@ function ChatRow({ chat, active, onSelect, onPin, onRename, onDelete }) {
   );
 }
 
-export default function Sidebar({ ws, view, onView, collapsed, onToggleCollapse, onLogout, onNavigate, drawer }) {
+export default function Sidebar({ ws, view, onView, collapsed, onToggleCollapse, onLogout, onNavigate, drawer, exitLabel = "Log out", ExitIcon = LogOut, libraryLabel = "Document library" }) {
   const [query, setQuery] = useState("");
   const [pendingDelete, setPendingDelete] = useState(null);
   const filtered = query.trim() ? ws.chats.filter((c) => (c.title || "New Chat").toLowerCase().includes(query.trim().toLowerCase())) : ws.chats;
@@ -149,8 +149,8 @@ export default function Sidebar({ ws, view, onView, collapsed, onToggleCollapse,
             <Tooltip label="Conversations" side="right">
               <IconButton label="Conversations" onClick={() => onView("chat")} className={view === "chat" ? "bg-elevated !text-fg" : ""}><MessageSquare size={17} /></IconButton>
             </Tooltip>
-            <Tooltip label="Document library" side="right">
-              <IconButton label="Document library" onClick={() => onView("library")} className={view === "library" ? "bg-elevated !text-fg" : ""}><FolderOpen size={17} /></IconButton>
+            <Tooltip label={libraryLabel} side="right">
+              <IconButton label={libraryLabel} onClick={() => onView("library")} className={view === "library" ? "bg-elevated !text-fg" : ""}><FolderOpen size={17} /></IconButton>
             </Tooltip>
           </>
         ) : (
@@ -168,7 +168,7 @@ export default function Sidebar({ ws, view, onView, collapsed, onToggleCollapse,
                   view === "library" ? "bg-elevated text-fg" : "text-fg-2 hover:bg-elevated/60 hover:text-fg"
                 )}
               >
-                <FolderOpen size={16} className={view === "library" ? "text-gold" : ""} aria-hidden /> Document library
+                <FolderOpen size={16} className={view === "library" ? "text-gold" : ""} aria-hidden /> {libraryLabel}
                 <span className="ml-auto font-mono text-[11px] text-muted">{ws.library.length}</span>
               </button>
             </div>
@@ -236,8 +236,8 @@ export default function Sidebar({ ws, view, onView, collapsed, onToggleCollapse,
                 {(user.name || "U").charAt(0).toUpperCase()}
               </span>
             </Tooltip>
-            <Tooltip label="Log out" side="right">
-              <IconButton label="Log out" onClick={onLogout}><LogOut size={16} /></IconButton>
+            <Tooltip label={exitLabel} side="right">
+              <IconButton label={exitLabel} onClick={onLogout}><ExitIcon size={16} /></IconButton>
             </Tooltip>
             <Tooltip label="Expand sidebar" side="right">
               <IconButton label="Expand sidebar" onClick={onToggleCollapse}><PanelLeftOpen size={16} /></IconButton>
@@ -252,7 +252,7 @@ export default function Sidebar({ ws, view, onView, collapsed, onToggleCollapse,
               <p className="text-[13.5px] text-fg truncate">{user.name || " "}</p>
               <p className="text-[12px] text-muted truncate">{user.email}</p>
             </div>
-            <IconButton label="Log out" size={32} onClick={onLogout}><LogOut size={16} /></IconButton>
+            <IconButton label={exitLabel} size={32} onClick={onLogout}><ExitIcon size={16} /></IconButton>
           </div>
         )}
       </div>

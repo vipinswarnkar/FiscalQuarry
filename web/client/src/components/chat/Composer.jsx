@@ -3,7 +3,7 @@ import { ArrowUp, Paperclip } from "lucide-react";
 import { IconButton, Spinner, cx } from "../ui";
 
 const Composer = forwardRef(function Composer(
-  { value, onChange, onSend, onAttach, sending, uploading, hasDocs, disabled },
+  { value, onChange, onSend, onAttach, sending, uploading, hasDocs, disabled, placeholder },
   ref
 ) {
   const taRef = useRef(null);
@@ -39,16 +39,20 @@ const Composer = forwardRef(function Composer(
               if (canSend) onSend();
             }
           }}
-          placeholder={hasDocs ? "Ask about revenue, margins, risks, guidance…" : "Upload a PDF to ground answers in your documents, or ask a question…"}
+          placeholder={placeholder || (hasDocs ? "Ask about revenue, margins, risks, guidance…" : "Upload a PDF to ground answers in your documents, or ask a question…")}
           className="block w-full resize-none bg-transparent px-4 pt-3.5 pb-1 text-[15px] leading-relaxed text-fg placeholder:text-muted outline-none focus-visible:outline-none"
           style={{ maxHeight: 200 }}
           aria-describedby="fq-composer-hint"
         />
         <div className="flex items-center justify-between gap-2 px-2.5 pb-2.5">
           <div className="flex items-center gap-1.5 min-w-0">
-            <IconButton label="Upload PDF document" onClick={onAttach} disabled={uploading}>
-              {uploading ? <Spinner size={16} /> : <Paperclip size={17} />}
-            </IconButton>
+            {onAttach ? (
+              <IconButton label="Upload PDF document" onClick={onAttach} disabled={uploading}>
+                {uploading ? <Spinner size={16} /> : <Paperclip size={17} />}
+              </IconButton>
+            ) : (
+              <span className="w-1" aria-hidden />
+            )}
             <span id="fq-composer-hint" className="hidden sm:inline font-mono text-[11px] text-muted truncate">
               {uploading ? "Uploading document…" : sending ? "Waiting for answer…" : "Enter to send · Shift + Enter for a new line"}
             </span>

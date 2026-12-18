@@ -12,6 +12,20 @@ import { clearToken } from "../services/api";
 
 export default function WorkspacePage({ onLogout }) {
   const ws = useWorkspace();
+  return (
+    <WorkspaceShell
+      ws={ws}
+      onLogout={() => {
+        clearToken();
+        onLogout();
+      }}
+    />
+  );
+}
+
+// Layout shared by Live Mode and the frontend-only demo (src/demo), which passes
+// its own `ws` object with the same shape.
+export function WorkspaceShell({ ws, onLogout, exitLabel, ExitIcon, libraryLabel, headerActions, banner, renderLibrary }) {
   const lg = useMediaQuery("(min-width: 1024px)");
   const xl = useMediaQuery("(min-width: 1280px)");
   const [view, setView] = useState("chat");
@@ -50,10 +64,7 @@ export default function WorkspacePage({ onLogout }) {
     }
   }, [xl]);
 
-  const logout = () => {
-    clearToken();
-    onLogout();
-  };
+  const logout = onLogout;
 
   if (ws.initializing) {
     return (
@@ -78,7 +89,7 @@ export default function WorkspacePage({ onLogout }) {
     );
   }
 
-  const sidebarProps = { ws, view, onView: setView, onLogout: logout };
+  const sidebarProps = { ws, view, onView: setView, onLogout: logout, exitLabel, ExitIcon, libraryLabel };
   const panelProps = {
     ws, focus, onFocus: (id, m) => setFocus({ messageId: m == null ? null : id, marker: m }),
     tab: panelTab, onTab: setPanelTab, onClose: () => setPanelOpen(false), onUploadClick: openUpload,
@@ -107,7 +118,7 @@ export default function WorkspacePage({ onLogout }) {
           )}
           <div className="min-w-0 flex-1">
             <h1 className="truncate font-display font-semibold text-[15px] text-fg">
-              {view === "library" ? "Document library" : ws.activeChat.title || "New Chat"}
+              {view === "library" ? libraryLabel || "Document library" : ws.activeChat.title || "New Chat"}
             </h1>
             {view === "chat" && (
               <p className="flex items-center gap-1.5 text-[12px] text-muted truncate">
@@ -123,6 +134,7 @@ export default function WorkspacePage({ onLogout }) {
               </p>
             )}
           </div>
+          {headerActions}
           {view === "library" ? (
             <Button size="sm" variant="ghost" onClick={() => setView("chat")}>Back to analysis</Button>
           ) : (
@@ -138,8 +150,9 @@ export default function WorkspacePage({ onLogout }) {
           </IconButton>
         </header>
 
+        {banner}
         {view === "library" ? (
-          <DocumentLibrary ws={ws} onUploadClick={openUpload} onRetry={onRetry} />
+          renderLibrary ? renderLibrary({ onBack: () => setView("chat") }) : <DocumentLibrary ws={ws} onUploadClick={openUpload} onRetry={onRetry} />
         ) : (
           <ChatView ws={ws} onUploadClick={openUpload} focus={focus} onCite={onCite} />
         )}

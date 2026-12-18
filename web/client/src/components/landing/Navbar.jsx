@@ -3,6 +3,7 @@ import { Menu, X } from "lucide-react";
 import { Wordmark } from "../brand/Logo";
 import { Button, StarButton, IconButton } from "../ui";
 import { NAV_LINKS } from "./content";
+import { DEMO_MODE } from "../../config/mode";
 
 export function scrollToSection(id) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -47,8 +48,8 @@ export default function Navbar({ onSignIn, onLaunch }) {
         </ul>
 
         <div className="hidden lg:flex items-center gap-2">
-          <Button variant="ghost" onClick={onSignIn}>Sign In</Button>
-          <StarButton size="sm" onClick={onLaunch}>Launch Workspace</StarButton>
+          {!DEMO_MODE && <Button variant="ghost" onClick={onSignIn}>Sign In</Button>}
+          <StarButton size="sm" onClick={onLaunch}>{DEMO_MODE ? "Explore Interactive Demo" : "Launch Workspace"}</StarButton>
         </div>
 
         <IconButton className="lg:hidden" label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen((o) => !o)}>
@@ -67,9 +68,9 @@ export default function Navbar({ onSignIn, onLaunch }) {
               </li>
             ))}
           </ul>
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            <Button variant="secondary" onClick={() => { setOpen(false); onSignIn(); }}>Sign In</Button>
-            <Button variant="primary" onClick={() => { setOpen(false); onLaunch(); }}>Launch Workspace</Button>
+          <div className={`mt-4 grid gap-3 ${DEMO_MODE ? "grid-cols-1" : "grid-cols-2"}`}>
+            {!DEMO_MODE && <Button variant="secondary" onClick={() => { setOpen(false); onSignIn(); }}>Sign In</Button>}
+            <Button variant="primary" onClick={() => { setOpen(false); onLaunch(); }}>{DEMO_MODE ? "Explore Interactive Demo" : "Launch Workspace"}</Button>
           </div>
         </div>
       )}

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FileText, FolderOpen, Info, Plus, RotateCcw, X } from "lucide-react";
+import { ExternalLink, FileText, FolderOpen, Info, Plus, RotateCcw, X } from "lucide-react";
 import SignalOrb from "../reactbits/SignalOrb/SignalOrb";
 import { Button, EmptyState, IconButton, StatusBadge, cx } from "../ui";
 import { COLORS } from "../../config/brand";
@@ -49,10 +49,19 @@ function DocumentsTab({ ws, onUploadClick, onOpenLibrary, onRetry }) {
         </ul>
       )}
 
-      <div className="grid grid-cols-2 gap-2 pt-1">
-        <Button size="sm" variant="secondary" onClick={onUploadClick} loading={ws.uploading}><Plus size={14} aria-hidden /> Upload PDF</Button>
-        <Button size="sm" variant="ghost" onClick={onOpenLibrary}><FolderOpen size={14} aria-hidden /> Library</Button>
-      </div>
+      {ws.demo ? (
+        <div className="grid grid-cols-2 gap-2 pt-1">
+          <Button size="sm" variant="secondary" onClick={onOpenLibrary}><FileText size={14} aria-hidden /> Preview</Button>
+          <a href={ws.demo.document.url} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-md text-[13px] text-fg-2 hover:text-fg hover:bg-elevated">
+            <ExternalLink size={14} aria-hidden /> Original PDF
+          </a>
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 gap-2 pt-1">
+          <Button size="sm" variant="secondary" onClick={onUploadClick} loading={ws.uploading}><Plus size={14} aria-hidden /> Upload PDF</Button>
+          <Button size="sm" variant="ghost" onClick={onOpenLibrary}><FolderOpen size={14} aria-hidden /> Library</Button>
+        </div>
+      )}
     </div>
   );
 }
@@ -95,7 +104,13 @@ function SourcesTab({ ws, focus, onFocus }) {
                       <span className="mt-1 block font-mono text-[11px] text-muted">
                         {[c.page_number != null && `p. ${c.page_number}`, c.section, c.chunk_kind].filter(Boolean).join(" · ") || "No page or section metadata"}
                       </span>
+                      {on && c.excerpt && <span className="mt-1.5 block text-[12px] text-fg-2">{c.excerpt}</span>}
                     </button>
+                    {on && c.url && (
+                      <a href={c.url} target="_blank" rel="noreferrer" className="mt-1 ml-1 inline-flex items-center gap-1 text-[12px] text-gold hover:text-champagne">
+                        <ExternalLink size={12} aria-hidden /> Open page {c.page_number}
+                      </a>
+                    )}
                   </li>
                 );
               })}
@@ -104,7 +119,9 @@ function SourcesTab({ ws, focus, onFocus }) {
         );
       })}
       <p className="text-[11.5px] leading-relaxed text-muted border-t border-line pt-3">
-        The API returns file, page, section and chunk type for each source. Excerpt text and retrieval scores are not returned, so they are not shown.
+        {ws.demo
+          ? "Demo citations point to pages of the official TCS fact sheet that were checked by hand. No retrieval scores are shown because no retrieval runs in the demo."
+          : "The API returns file, page, section and chunk type for each source. Excerpt text and retrieval scores are not returned, so they are not shown."}
       </p>
     </div>
   );
