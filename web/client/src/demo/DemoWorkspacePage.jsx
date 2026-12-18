@@ -39,9 +39,14 @@ export default function DemoWorkspacePage({ onExit }) {
           <div className="shrink-0 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-line bg-bg-2/70 px-3 sm:px-4 py-2">
             <DemoBadge />
             <p className="text-[12px] text-muted leading-snug">
-              Answers are prepared samples, not live inference. The Python backends aren't hosted publicly to keep running costs at zero;{" "}
-              <a href={BRAND.demoVideoUrl} target="_blank" rel="noreferrer" className="text-fg-2 underline underline-offset-2 hover:text-fg">watch the video</a>{" "}
-              to see the live pipeline.
+              Answers are prepared samples, not live inference. The Python backends aren't hosted publicly to keep running costs at zero.
+              {BRAND.demoVideoUrl && (
+                <>
+                  {" "}
+                  <a href={BRAND.demoVideoUrl} target="_blank" rel="noreferrer" className="text-fg-2 underline underline-offset-2 hover:text-fg">Watch the video</a>{" "}
+                  to see the live pipeline.
+                </>
+              )}
             </p>
           </div>
         }
